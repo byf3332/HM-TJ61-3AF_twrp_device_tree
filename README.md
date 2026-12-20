@@ -17,5 +17,6 @@ TeamWin Recovery Project device tree for the HIKMICRO HM-TJ61B-3AF
 | Super partition size | 4294967296 bytes |
 | Recovery image | `boot` |
 | Boot header | Version 2 |
-| Boot image size | 33554432 bytes |
+| Boot partition size | 33554432 bytes |
+| Vendor boot partition size | 67108864 bytes |
 | Ramdisk compression | Gzip |
