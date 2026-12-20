@@ -13,7 +13,8 @@ TeamWin Recovery Project device tree for the HIKMICRO HM-TJ61B-3AF
 | Board | mt6765 |
 | Android version | Android 11 |
 | Architecture | arm64 |
-| Partition scheme | A/B with dynamic partitions |
+| Partition scheme | Virtual A/B with dynamic partitions |
+| Super partition size | 4294967296 bytes |
 | Recovery image | `boot` |
 | Boot header | Version 2 |
 | Boot image size | 33554432 bytes |
