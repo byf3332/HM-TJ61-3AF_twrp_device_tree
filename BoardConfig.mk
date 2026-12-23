@@ -62,6 +62,9 @@ BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
+# TWRP 11 appends twrpfastboot=1 unconditionally for recovery-as-boot.
+# mkbootimg uses the last --cmdline, so pass the device cmdline for the shared boot image.
+BOARD_RECOVERY_MKBOOTIMG_ARGS = $(BOARD_MKBOOTIMG_ARGS) --cmdline "$(filter-out twrpfastboot=1,$(INTERNAL_KERNEL_CMDLINE))"
 # Prebuilt gzip ARM64 kernel and stock DTB for boot header v2
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 TARGET_FORCE_PREBUILT_KERNEL := true
@@ -119,4 +122,5 @@ TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_INCLUDE_REPACKTOOLS := true
 TW_EXCLUDE_DEFAULT_USB_INIT := true
-TW_NO_FASTBOOT_BOOT := true
+TWRP_INCLUDE_LOGCAT := true
+TARGET_USES_LOGD := true
