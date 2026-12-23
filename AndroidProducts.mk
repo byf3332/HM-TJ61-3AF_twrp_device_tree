@@ -6,7 +6,7 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/omni_HM-TJ61-3AF.mk
+    $(LOCAL_DIR)/omni_HM_TJ61_3AF.mk
 
 COMMON_LUNCH_CHOICES := \
     omni_HM_TJ61_3AF-user \
