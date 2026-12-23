@@ -9,6 +9,7 @@ LOCAL_PATH := device/hikmicro/HM-TJ61-3AF
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/prebuilt/dtb.img:dtb.img
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/recovery.fstab:recovery/root/system/etc/twrp.fstab
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/recovery-bcb.fstab:recovery/root/fstab.mt6762
 
 # Stock fs_mgr table used both by recovery and by normal first-stage init.
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/recovery-bcb.fstab:recovery/root/first_stage_ramdisk/fstab.mt6762
