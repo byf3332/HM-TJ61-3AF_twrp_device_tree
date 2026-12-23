@@ -1,5 +1,6 @@
 # Use the stock HIDL services for the metadata mount and credential unlock.
 on property:hwservicemanager.ready=true
+    start boot-hal-1-1
     start vendor.keymaster-4-0
     start vendor.gatekeeper-1-0
 
