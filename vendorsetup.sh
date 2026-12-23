@@ -4,7 +4,3 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 #
-
-add_lunch_combo omni_HM-TJ61-3AF-user
-add_lunch_combo omni_HM-TJ61-3AF-userdebug
-add_lunch_combo omni_HM-TJ61-3AF-eng
