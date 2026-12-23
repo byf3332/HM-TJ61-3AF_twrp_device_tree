@@ -15,8 +15,8 @@ $(call inherit-product, vendor/omni/config/common.mk)
 # Inherit from HM-TJ61-3AF device
 $(call inherit-product, device/hikmicro/HM-TJ61-3AF/device.mk)
 
-PRODUCT_DEVICE := HM-TJ61-3AF
-PRODUCT_NAME := omni_HM-TJ61-3AF
+PRODUCT_DEVICE := HM_TJ61_3AF
+PRODUCT_NAME := omni_HM_TJ61_3AF
 PRODUCT_BRAND := HIKMICRO
 PRODUCT_MODEL := HM-TJ61-3AF
 PRODUCT_MANUFACTURER := hikmicro
