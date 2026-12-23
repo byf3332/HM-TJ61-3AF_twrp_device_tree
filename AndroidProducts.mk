@@ -6,9 +6,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/omni_HM_TJ61_3AF.mk
+    $(LOCAL_DIR)/twrp_HM_TJ61_3AF.mk
 
 COMMON_LUNCH_CHOICES := \
-    omni_HM_TJ61_3AF-user \
-    omni_HM_TJ61_3AF-userdebug \
-    omni_HM_TJ61_3AF-eng
+    twrp_HM_TJ61_3AF-user \
+    twrp_HM_TJ61_3AF-userdebug \
+    twrp_HM_TJ61_3AF-eng
