@@ -7,6 +7,6 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(TARGET_DEVICE),HM-TJ61-3AF)
+ifeq ($(TARGET_DEVICE),HM_TJ61_3AF)
 include $(call all-subdir-makefiles,$(LOCAL_PATH))
 endif

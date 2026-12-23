@@ -6,6 +6,9 @@
 #
 
 LOCAL_PATH := device/hikmicro/HM-TJ61-3AF
+PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/prebuilt/dtb.img:dtb.img
+
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
@@ -15,11 +18,8 @@ AB_OTA_POSTINSTALL_CONFIG += \
 
 # Boot control HAL
 PRODUCT_PACKAGES += \
-    android.hardware.boot@1.0-impl \
-    android.hardware.boot@1.0-service
-
-PRODUCT_PACKAGES += \
-    bootctrl.mt6765
+    android.hardware.boot@1.0-impl-1.1-mtkimpl \
+    mtk_plpath_utils
 
 PRODUCT_PACKAGES += \
     otapreopt_script \

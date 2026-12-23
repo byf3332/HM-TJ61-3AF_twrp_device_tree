@@ -7,13 +7,16 @@
 
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base.mk)
 
 # Inherit common TWRP configuration.
 $(call inherit-product, vendor/twrp/config/common.mk)
 
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+
 # Inherit from HM-TJ61-3AF device
 $(call inherit-product, device/hikmicro/HM-TJ61-3AF/device.mk)
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 PRODUCT_DEVICE := HM_TJ61_3AF
 PRODUCT_NAME := twrp_HM_TJ61_3AF
