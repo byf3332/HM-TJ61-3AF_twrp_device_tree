@@ -7,7 +7,7 @@
 
 DEVICE_PATH := device/hikmicro/HM-TJ61-3AF
 TARGET_RECOVERY_DEVICE_DIRS := $(DEVICE_PATH)
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery-bcb.fstab
 
 # For building with minimal manifest
 ALLOW_MISSING_DEPENDENCIES := true

@@ -8,6 +8,7 @@
 LOCAL_PATH := device/hikmicro/HM-TJ61-3AF
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/prebuilt/dtb.img:dtb.img
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/recovery.fstab:recovery/root/etc/twrp.fstab
 PRODUCT_SHIPPING_API_LEVEL := 30
 
 # A/B
