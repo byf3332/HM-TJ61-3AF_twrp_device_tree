@@ -1,0 +1,19 @@
+diff --git a/gui/theme/common/portrait.xml b/gui/theme/common/portrait.xml
+index 1e3d0f8..1943708 100644
+--- a/gui/theme/common/portrait.xml
++++ b/gui/theme/common/portrait.xml
+@@ -3958,14 +3958,6 @@
+ 						<action function="page">confirm_action</action>
+ 					</actions>
+ 				</listitem>
+-				<listitem name="{@reboot_install_app_hdr=Install TWRP App}">
+-					<condition var1="tw_app_install_status" var2="1"/>
+-					<actions>
+-						<action function="set">tw_back=advanced</action>
+-						<action function="set">tw_appinstall_title={@advanced_hdr=Advanced}</action>
+-						<action function="page">installapp</action>
+-					</actions>
+-				</listitem>
+ 				<listitem name="{@uninstall_twrp_system_app=Uninstall TWRP App from System}">
+ 					<condition var1="tw_app_installed_in_system" var2="1"/>
+ 					<actions>

@@ -1,0 +1,46 @@
+diff --git a/data.cpp b/data.cpp
+index 96e4b5e..7a949af 100644
+--- a/data.cpp
++++ b/data.cpp
+@@ -1140,6 +1140,8 @@ void DataManager::ReadSettingsFile(void)
+ 
+ 	GetValue(TW_IS_ENCRYPTED, is_enc);
+ 	GetValue(TW_HAS_DATA_MEDIA, has_data_media);
++	SetValue("tw_hm_reload_settings_after_decrypt",
++	         is_enc != 0 && has_data_media != 0 && GetIntValue(TW_IS_DECRYPTED) == 0);
+ 
+ 	memset(mkdir_path, 0, sizeof(mkdir_path));
+ 	memset(settings_file, 0, sizeof(settings_file));
+diff --git a/gui/gui.cpp b/gui/gui.cpp
+index 5c7d27e..944b527 100644
+--- a/gui/gui.cpp
++++ b/gui/gui.cpp
+@@ -889,6 +889,14 @@ extern "C" int gui_startPage(const char *page_name, __attribute__((unused)) cons
+ 	PageManager::SelectPackage("TWRP");
+ 
+ 	input_handler.init();
++#ifndef TW_NO_SCREEN_TIMEOUT
++	// Use a temporary timeout while the saved recovery settings are unavailable.
++	if (strcmp(page_name, "fastboot") == 0 ||
++	    (DataManager::GetIntValue(TW_IS_ENCRYPTED) != 0 &&
++	     DataManager::GetIntValue(TW_IS_DECRYPTED) == 0)) {
++		blankTimer.setTime(300);
++	}
++#endif
+ #ifndef TW_OEM_BUILD
+ 	if (allow_commands)
+ 	{
+diff --git a/partitionmanager.cpp b/partitionmanager.cpp
+index 5aee83f..7be4431 100644
+--- a/partitionmanager.cpp
++++ b/partitionmanager.cpp
+@@ -1826,6 +1826,9 @@ void TWPartitionManager::Post_Decrypt(const string& Block_Device) {
+ 			if (!dat->Bind_Mount(false))
+ 				LOGERR("Unable to bind mount /sdcard to %s\n", dat->Storage_Path.c_str());
+ 		}
++		if (DataManager::GetIntValue("tw_hm_reload_settings_after_decrypt") != 0) {
++			DataManager::ReadSettingsFile();
++		}
+ 	} else
+ 		LOGERR("Unable to locate data partition.\n");
+ }

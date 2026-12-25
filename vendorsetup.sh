@@ -18,7 +18,8 @@
 
     recovery_dir="$android_top/bootable/recovery"
     for patch_name in default_locale.patch migrate_default_language.patch \
-        migrate_default_clock.patch hide_advanced_actions.patch; do
+        migrate_default_clock.patch hide_advanced_actions.patch \
+        hide_advanced_twrp_app.patch locked_screen_timeout.patch; do
         locale_patch="$tree_dir/patches/$patch_name"
         if ! git -C "$recovery_dir" apply --reverse --check "$locale_patch" 2>/dev/null; then
             git -C "$recovery_dir" apply "$locale_patch" || exit 1
