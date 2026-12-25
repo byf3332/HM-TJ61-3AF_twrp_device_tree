@@ -1,0 +1,56 @@
+diff --git a/gui/theme/common/portrait.xml b/gui/theme/common/portrait.xml
+index 1e3d0f8..31d530a 100644
+--- a/gui/theme/common/portrait.xml
++++ b/gui/theme/common/portrait.xml
+@@ -3906,32 +3906,6 @@
+ 						<action function="page">confirm_action</action>
+ 					</actions>
+ 				</listitem>
+-				<listitem name="{@install_twrp_ramdisk=Install Recovery Ramdisk}">
+-					<conditions>
+-						<condition var1="tw_has_boot_slots" var2="1"/>
+-						<condition var1="tw_has_repack_tools" var2="1"/>
+-					</conditions>
+-					<actions>
+-						<action function="set">tw_repack_kernel=0</action>
+-						<action function="page">repackselect</action>
+-					</actions>
+-				</listitem>
+-				<listitem name="{@reflash_twrp=Flash Current TWRP}">
+-					<conditions>
+-						<condition var1="tw_has_boot_slots" var2="1"/>
+-						<condition var1="tw_has_repack_tools" var2="1"/>
+-					</conditions>
+-					<actions>
+-						<action function="set">tw_repack_kernel=0</action>
+-						<action function="set">tw_back=advanced</action>
+-						<action function="set">tw_action=reflashtwrp</action>
+-						<action function="set">tw_text1={@reflash_twrp_confirm=Flash Current TWRP?}</action>
+-						<action function="set">tw_action_text1={@reflashing_twrp=Flashing TWRP...}</action>
+-						<action function="set">tw_complete_text1={@reflash_twrp_complete=Done Flashing TWRP}</action>
+-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+-						<action function="page">confirm_action</action>
+-						</actions>
+-				</listitem>
+ 				<listitem name="{@install_kernel=Install Kernel}">
+ 					<conditions>
+ 						<condition var1="tw_has_boot_slots" var2="1"/>
+@@ -3990,18 +3964,6 @@
+ 						<action function="page">confirm_action</action>
+ 					</actions>
+ 				</listitem>
+-				<listitem name="{@merges_snapshots=Merge Snapshots}">
+-					<condition var1="tw_virtual_ab.enabled" op="=" var2="1"/>
+-					<actions>
+-						<action function="set">tw_back=advanced</action>
+-						<action function="set">tw_action=mergesnapshots</action>
+-						<action function="set">tw_text1={@merge_snapshots_confirm=Merge Snapshots?}</action>
+-						<action function="set">tw_action_text1={@merging_snapshots=Merging Snapshots...}</action>
+-						<action function="set">tw_complete_text1={@merging_snapshots_complete=Merged Snapshots}</action>
+-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+-						<action function="page">confirm_action</action>
+-					</actions>
+-				</listitem>
+ 			</listbox>
+ 
+ 			<action>
