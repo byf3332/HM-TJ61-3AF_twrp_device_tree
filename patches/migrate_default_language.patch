@@ -1,0 +1,30 @@
+diff --git a/data.cpp b/data.cpp
+--- a/data.cpp
++++ b/data.cpp
+@@ -51,3 +51,5 @@
+ #define FILE_VERSION 0x00010010 // Do not set to 0
+ 
++static constexpr char kLanguageDefaultsApplied[] = "tw_hm_language_defaults_applied";
++
+ using namespace std;
+@@ -254,5 +256,12 @@ int DataManager::LoadValues(const string& filename)
+ 	// Read in the file, if possible
+ 	pthread_mutex_lock(&m_valuesLock);
+-	mPersist.LoadValues();
++	// LoadValues merges into mPersist, so check the marker from the file being loaded.
++	mPersist.SetValue(kLanguageDefaultsApplied, 0);
++	if (mPersist.LoadValues() == 0 &&
++	    mPersist.GetIntValue(kLanguageDefaultsApplied) == 0 &&
++	    mPersist.GetStrValue("tw_language") == "en") {
++		mPersist.SetValue("tw_language", EXPAND(TW_DEFAULT_LANGUAGE));
++		LOGINFO("Migrated the legacy English recovery language to the build default.\n");
++	}
+ 
+ #ifndef TW_NO_SCREEN_TIMEOUT
+@@ -290,5 +299,6 @@ int DataManager::SaveValues()
+ 	mPersist.SetFile(mBackingFile);
+ 	mPersist.SetFileVersion(FILE_VERSION);
+ 	pthread_mutex_lock(&m_valuesLock);
++	mPersist.SetValue(kLanguageDefaultsApplied, 1);
+ 	mPersist.SaveValues();
+ 	pthread_mutex_unlock(&m_valuesLock);
