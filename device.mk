@@ -16,6 +16,9 @@ PRODUCT_COPY_FILES += $(LOCAL_PATH)/recovery-bcb.fstab:recovery/root/first_stage
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/recovery-bcb.fstab:recovery/root/first_stage_ramdisk/fstab.mt6765
 PRODUCT_SHIPPING_API_LEVEL := 30
 
+# Recovery mounts userdata itself, so Android init does not create this keyring.
+PRODUCT_PACKAGES += hm_fscrypt_keyring
+
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \

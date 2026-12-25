@@ -8,6 +8,14 @@
 soong_namespace {
 }
 
+cc_binary {
+    name: "hm_fscrypt_keyring",
+    srcs: ["hm_fscrypt_keyring.cpp"],
+    recovery: true,
+    compile_multilib: "64",
+    shared_libs: ["libbase", "libkeyutils"],
+}
+
 cc_prebuilt_library_shared {
     name: "android.hardware.boot@1.0-impl-1.1-mtkimpl",
     srcs: ["prebuilt/recovery/android.hardware.boot@1.0-impl-1.1-mtkimpl.so"],
