@@ -5,11 +5,12 @@
 /product                  ext4     product                                                  flags=display=product;logical;slotselect
 /metadata                 ext4     /dev/block/platform/bootdevice/by-name/md_udc            flags=display=metadata
 /data                     ext4     /dev/block/platform/bootdevice/by-name/userdata          flags=display=data;fileencryption=aes-256-xts:aes-256-cts:v2;keydirectory=/metadata/vold/metadata_encryption;metadata_encryption=aes-256-xts
-/mnt/vendor/protect_f     ext4     /dev/block/platform/bootdevice/by-name/protect1          flags=display=protect_f
-/mnt/vendor/protect_s     ext4     /dev/block/platform/bootdevice/by-name/protect2          flags=display=protect_s
-/mnt/vendor/nvdata        ext4     /dev/block/platform/bootdevice/by-name/nvdata            flags=display=nvdata
-/mnt/vendor/nvcfg         ext4     /dev/block/platform/bootdevice/by-name/nvcfg             flags=display=nvcfg
-/mnt/vendor/persist       ext4     /dev/block/platform/bootdevice/by-name/persist           flags=display=persist
+# TWRP 11 looks up mounts using the first component of the path.
+/protect_f                ext4     /dev/block/platform/bootdevice/by-name/protect1          flags=display=protect_f
+/protect_s                ext4     /dev/block/platform/bootdevice/by-name/protect2          flags=display=protect_s
+/nvdata                   ext4     /dev/block/platform/bootdevice/by-name/nvdata            flags=display=nvdata
+/nvcfg                    ext4     /dev/block/platform/bootdevice/by-name/nvcfg             flags=display=nvcfg
+/persist                  ext4     /dev/block/platform/bootdevice/by-name/persist           flags=display=persist
 /external_sd              auto     /dev/block/mmcblk1p1 /dev/block/mmcblk1                 flags=display="External SD";storage;removable;wipeingui
 /usb-otg                  auto     /dev/block/sda1 /dev/block/sda                          flags=display="USB-OTG";storage;removable;wipeingui
 /persistent               emmc     /dev/block/platform/bootdevice/by-name/frp               flags=display=persistent
